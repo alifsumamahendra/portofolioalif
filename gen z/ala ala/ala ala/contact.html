@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Z | Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/924/924514.png" alt="Logo" class="logo-img">
+            <div class="logo">Coffee Z</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container contact-page">
+            <h1 class="page-title">📞 Hubungi Kami</h1>
+            <p class="menu-subtitle">Kami siap melayani Anda dengan sepenuh hati</p>
+            
+            <div class="contact-full-grid">
+                <!-- Map Section - Universitas Muhammadiyah Makassar (Lokasi tepat sebagai tujuan) -->
+                <div class="map-section">
+                    <h2 class="section-title-small">📍 Lokasi Kami</h2>
+                    <div class="map-placeholder">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.3966!2d119.430244!3d-5.143595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbee31c78b1511f%3A0x6f858a1ccc47d0f4!2sUniversitas%20Muhammadiyah%20Makassar!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" 
+                            width="100%" 
+                            height="400" 
+                            style="border:0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="map-address-card">
+                        <div class="address-icon">📍</div>
+                        <div class="address-detail">
+                            <h4>Universitas Muhammadiyah Makassar</h4>
+                            <p>Jl. Sultan Alauddin No.259, Makassar, Sulawesi Selatan 90221</p>
+                            <a href="https://maps.google.com/?q=Universitas+Muhammadiyah+Makassar" target="_blank" class="map-direction-btn">
+                                🚗 Buka di Google Maps →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-section">
+                    <h2 class="section-title-small">✉️ Kirim Pesan</h2>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">📨 Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info Cards -->
+            <div class="contact-info-cards">
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Telepon</h3>
+                    <p>+62 831 3121 7387</p>
+                    <p style="font-size: 0.85rem; color: #888;">(Chat Only)</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>Coffee Z@gmail.com</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🕒</div>
+                    <h3>Jam Buka</h3>
+                    <p>Senin - Jumat: 08:00 - 21:00</p>
+                    <p>Sabtu - Minggu: 09:00 - 22:00</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Alamat</h3>
+                    <p>Jl. Sultan Alauddin No.259</p>
+                    <p>Makassar, Sulawesi Selatan</p>
+                </div>
+            </div>
+
+    <footer>
+        <p>Work hard stay positive — Enjoy your coffee time</p>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Keranjang Belanja</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div style="text-align: center; padding: 2rem; color: #999;">
+                Keranjang masih kosong
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                💰 Total: Rp <span id="cartTotal">0</span>
+            </div>
+            <button class="order-btn" id="orderBtn">
+                📱 Order Now via WhatsApp
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    
+</body> 
+</html>

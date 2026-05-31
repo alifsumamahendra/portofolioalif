@@ -1,0 +1,526 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MediHub Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#1b1c1d",
+              "primary-container": "#1a2b3c",
+              "surface-container-low": "#f5f3f4",
+              "on-tertiary-fixed-variant": "#584326",
+              "tertiary-container": "#38260b",
+              "surface-dim": "#dbd9db",
+              secondary: "#505f76",
+              "surface-variant": "#e4e2e3",
+              background: "#fbf9fa",
+              outline: "#74777d",
+              "outline-variant": "#c4c6cd",
+              "on-primary-fixed-variant": "#38485a",
+              "inverse-primary": "#b7c8de",
+              "primary-fixed-dim": "#b7c8de",
+              primary: "#041627",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#38485d",
+              "surface-container-highest": "#e4e2e3",
+              "primary-fixed": "#d2e4fb",
+              "inverse-surface": "#303032",
+              error: "#ba1a1a",
+              "tertiary-fixed": "#feddb5",
+              "secondary-fixed": "#d3e4fe",
+              "tertiary-fixed-dim": "#e1c29b",
+              "on-surface": "#1b1c1d",
+              "on-secondary-container": "#54647a",
+              "on-error-container": "#93000a",
+              "secondary-container": "#d0e1fb",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-bright": "#fbf9fa",
+              surface: "#fbf9fa",
+              "on-primary-fixed": "#0b1d2d",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#4f6073",
+              "inverse-on-surface": "#f2f0f2",
+              "surface-container": "#efedef",
+              "on-secondary-fixed": "#0b1c30",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#8192a7",
+              tertiary: "#211200",
+              "surface-container-high": "#e9e7e9",
+              "on-surface-variant": "#44474c",
+              "on-tertiary-container": "#a88c69",
+              "on-tertiary-fixed": "#281802",
+              "secondary-fixed-dim": "#b7c8e1",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              sm: "16px",
+              lg: "32px",
+              "container-margin": "32px",
+              md: "24px",
+              xs: "8px",
+              gutter: "20px",
+              xl: "48px",
+              base: "4px",
+            },
+            fontFamily: {
+              "body-md": ["Inter"],
+              "label-sm": ["Inter"],
+              h1: ["Inter"],
+              display: ["Inter"],
+              h2: ["Inter"],
+              h3: ["Inter"],
+              "body-sm": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-md": ["Inter"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-sm": ["11px", { lineHeight: "1", fontWeight: "500" }],
+              h1: [
+                "32px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              display: [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              h2: [
+                "24px",
+                {
+                  lineHeight: "1.3",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              h3: [
+                "20px",
+                {
+                  lineHeight: "1.4",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-md": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background text-on-background min-h-screen font-body-md text-body-md antialiased pt-20 pb-28 md:pb-8"
+  >
+    <!-- TopAppBar (Web) -->
+    <nav
+      class="fixed top-0 w-full z-40 border-b border-[#E2E8F0] dark:border-slate-800 bg-[#F8F9FA]/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-6 h-16 hidden md:flex"
+    >
+      <div
+        class="text-xl font-bold tracking-tight text-[#1A2B3C] dark:text-white"
+      >
+        MediHub
+      </div>
+      <div class="flex gap-8 font-['Inter'] font-medium text-sm">
+        <a
+          class="text-[#1A2B3C] dark:text-white font-semibold px-3 py-2 rounded-md"
+          href="index.html"
+          >Beranda</a
+        >
+        <a
+          class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cubic-bezier(0.4,0,0.2,1) duration-200 px-3 py-2 rounded-md"
+          href="records.html"
+          >Rekam Medis</a
+        >
+        <a
+          class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cubic-bezier(0.4,0,0.2,1) duration-200 px-3 py-2 rounded-md"
+          href="booking.html"
+          >Pesan Jadwal</a
+        >
+      </div>
+    </nav>
+    <!-- Main Container -->
+    <main
+      class="max-w-[1200px] mx-auto px-gutter md:px-container-margin flex flex-col gap-md"
+    >
+      <!-- Hero Section -->
+      <header
+        class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xs"
+      >
+        <div>
+          <h1 class="font-h1 text-h1 text-primary mb-1">
+            Selamat Pagi, Pasien
+          </h1>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Berikut adalah ringkasan kesehatan harian Anda.
+          </p>
+        </div>
+        <div
+          class="flex items-center gap-xs bg-surface-container-lowest border border-outline-variant rounded-full px-sm py-2 shadow-sm"
+        >
+          <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+          <span
+            class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider"
+            >Klinik: Beroperasi Normal</span
+          >
+        </div>
+      </header>
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+        <!-- Health Stats Summary (Col span 8) -->
+        <div
+          class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant p-md flex flex-col hover:border-primary transition-colors duration-200"
+        >
+          <div class="flex justify-between items-center mb-md">
+            <h2 class="font-h3 text-h3 text-on-surface">Vital Terbaru</h2>
+            <button
+              class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:opacity-80 transition-opacity"
+            >
+              Lihat Riwayat
+              <span class="material-symbols-outlined text-[16px]"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+            <div
+              class="bg-surface-container p-sm rounded-lg flex flex-col gap-1"
+            >
+              <div class="flex items-center gap-1 text-secondary mb-2">
+                <span class="material-symbols-outlined text-[18px]"
+                  >favorite</span
+                >
+                <span class="font-label-sm text-label-sm">Detak Jantung</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-h2 text-h2 text-on-background">72</span>
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >bpm</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container p-sm rounded-lg flex flex-col gap-1"
+            >
+              <div class="flex items-center gap-1 text-secondary mb-2">
+                <span class="material-symbols-outlined text-[18px]"
+                  >blood_pressure</span
+                >
+                <span class="font-label-sm text-label-sm">Tekanan Darah</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-h2 text-h2 text-on-background">118/75</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container p-sm rounded-lg flex flex-col gap-1"
+            >
+              <div class="flex items-center gap-1 text-secondary mb-2">
+                <span class="material-symbols-outlined text-[18px]">scale</span>
+                <span class="font-label-sm text-label-sm">Berat Badan</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-h2 text-h2 text-on-background">68.5</span>
+                <span class="font-body-sm text-body-sm text-secondary">kg</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container p-sm rounded-lg flex flex-col gap-1"
+            >
+              <div class="flex items-center gap-1 text-secondary mb-2">
+                <span class="material-symbols-outlined text-[18px]"
+                  >thermostat</span
+                >
+                <span class="font-label-sm text-label-sm">Suhu</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-h2 text-h2 text-on-background">36.6</span>
+                <span class="font-body-sm text-body-sm text-secondary">°C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Operational Hours (Col span 4) -->
+        <div
+          class="col-span-1 md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-md flex flex-col hover:border-primary transition-colors duration-200"
+        >
+          <div class="flex items-center gap-2 mb-md">
+            <span class="material-symbols-outlined text-primary">schedule</span>
+            <h2 class="font-h3 text-h3 text-on-surface">
+              Jam Operasional Klinik
+            </h2>
+          </div>
+          <ul class="flex flex-col gap-3 flex-grow justify-center">
+            <li
+              class="flex justify-between items-center border-b border-outline-variant/30 pb-2"
+            >
+              <span class="font-body-sm text-body-sm text-secondary"
+                >Senin - Jumat</span
+              >
+              <span
+                class="font-body-sm text-body-sm text-on-surface font-medium"
+                >08:00 - 20:00</span
+              >
+            </li>
+            <li
+              class="flex justify-between items-center border-b border-outline-variant/30 pb-2"
+            >
+              <span class="font-body-sm text-body-sm text-secondary"
+                >Sabtu</span
+              >
+              <span
+                class="font-body-sm text-body-sm text-on-surface font-medium"
+                >09:00 - 14:00</span
+              >
+            </li>
+            <li class="flex justify-between items-center">
+              <span class="font-body-sm text-body-sm text-secondary"
+                >Minggu</span
+              >
+              <span class="font-body-sm text-body-sm text-error font-medium"
+                >Tutup</span
+              >
+            </li>
+          </ul>
+        </div>
+        <!-- On-Duty Doctors (Col span 12) -->
+        <div
+          class="col-span-1 md:col-span-12 bg-surface-container-lowest rounded-xl border border-outline-variant p-md flex flex-col hover:border-primary transition-colors duration-200"
+        >
+          <div class="flex justify-between items-center mb-md">
+            <h2 class="font-h3 text-h3 text-on-surface">
+              Spesialis yang Tersedia Hari Ini
+            </h2>
+            <button
+              class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-primary/90 transition-colors"
+            >
+              Pesan Jadwal
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-sm">
+            <!-- Doctor Card 1 -->
+            <div
+              class="flex items-center gap-sm p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0"
+              >
+                <img
+                  alt="Dr. Robert Chen"
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a mature male doctor in a clinic setting, wearing a stethoscope"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGvtEsnW8ccWgx4e-Q1oTM-dpZ-ax6im0KiuX-awQUbuZXmuEOPVEBD_XDGGlkaQDy7R4Jlfvqyg7whNUdTCw7LdWafc7WU6GZF7R6j-Vojxd6DpUhzMOUPVaPSUNidO31yMhdHnoZQBQ4XTpmaE8fGBtsKCIeQisCJVWzKL5_e2gmD_pOckYhR-eE7C-wBxLWDEsuyfVB2YnmTPHqcVlavkrPoZR_cgHTQ-pqCxWzWE1nyXZW_60dVd1s1ZlX3H9t_I6TVR-7JF0"
+                />
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-body-md text-body-md font-semibold text-on-surface"
+                  >Dr. Afirsya</span
+                >
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >Kardiologi</span
+                >
+              </div>
+            </div>
+            <!-- Doctor Card 2 -->
+            <div
+              class="flex items-center gap-sm p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0"
+              >
+                <img
+                  alt="Dr. Elena Rodriguez"
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a female pediatrician smiling warmly in a bright office"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiPPvPlSrnZpxnAWzMRkhBq5VSo3bGBmW1kX0lGOpooP_C6doZ8Y_3xsOcqm3rNVK8-Tq5PF39q3uVFQYDErxLkTIkb3bmmzvltSl6lyBIwi9_BteXf6ZjyvyjCbNYUIfaia0TTStGPG0XBdWZvmLvgzeU3cGNdny6p-IuXpeG2nQ9D0uDkcU1jdNAdPlODZj-w5qAk7yQQITGSMqJHCf4Q0czsUDoF-8qVzPLbt2c2HT-BHcjq_3z2gMLreK0UcfgufASL66nrfs"
+                />
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-body-md text-body-md font-semibold text-on-surface"
+                  >Dr. Alif</span
+                >
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >Pediatri</span
+                >
+              </div>
+            </div>
+            <!-- Doctor Card 3 -->
+            <div
+              class="flex items-center gap-sm p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0"
+              >
+                <img
+                  alt="Dr. Dzul"
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a young male general practitioner in scrubs"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3RIa5rZ7e99w3udhrtbcz0Fof__CU3Ke7VmY8erlgDBZNrWkEsKjR_e-rYBXfx0H1AGDgZUtcQ4OikmjVuRA1YyN5EZib1IHfNTgjaN1Ya9RmCUS-lsPYe_EHv2iH4Dt4PSlIuh3-5hLyLZc0t0ha-tHz4hgkrohphWlbRHwIOysw1uJSGigpV3ZWI_h9itoeVK6ucXQjln7R2VeIqq-4soO5iX2lBsWk7gpeNCxuYuJJY7D3tSQDAQi5-2QbJ03ch-CX-rYl4PA"
+                />
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-body-md text-body-md font-semibold text-on-surface"
+                  >Dr. Dzul</span
+                >
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >Praktik Umum</span
+                >
+              </div>
+            </div>
+            <!-- Doctor Card 4 -->
+            <div
+              class="flex items-center gap-sm p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0"
+              >
+                <img
+                  alt="Dr. Adina"
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a female dentist smiling in a modern dental office"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuChmB9qZ9z6VfRiwN3dOqxakFySJqRonrpXQISpm0NKHCbW_ufUk3e_FTruereBivNG0XHnG3CWjUiJdfqXcZWbii6YXfZZAPfGCHG43zm5VMXo-hafO-i-jM56qBxAJl7gEf_iPHQITheUViorwmydwRAPDeEhdgH7V3sQa29fA_MdC2vO_r7W9qPg4v41xc03rlCrlljazJqyx-UNJe5Bxz7O4oSQcQ9Xbif52_agYH_cv-08ZHv_RsIdfkb90n-KM0lajS5FXpg"
+                />
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-body-md text-body-md font-semibold text-on-surface"
+                  >Dr. Adina</span
+                >
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >Ortopedi</span
+                >
+              </div>
+            </div>
+            <!-- Doctor Card 5 -->
+            <div
+              class="flex items-center gap-sm p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors"
+            >
+              <div
+                class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0"
+              >
+                <img
+                  alt="Dr. Abidah"
+                  class="w-full h-full object-cover"
+                  data-alt="Portrait of a female specialist doctor in professional attire"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrNc9qY6z6VfRiwN3dOqxakFySJqRonrpXQISpm0NKHCbW_ufUk3e_FTruereBivNG0XHnG3CWjUiJdfqXcZWbii6YXfZZAPfGCHG43zm5VMXo-hafO-i-jM56qBxAJl7gEf_iPHQITheUViorwmydwRAPDeEhdgH7V3sQa29fA_MdC2vO_r7W9qPg4v41xc03rlCrlljazJqyx-UNJe5Bxz7O4oSQcQ9Xbif52_agYH_cv-08ZHv_RsIdfkb90n-KM0lajS5FXpg"
+                />
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-body-md text-body-md font-semibold text-on-surface"
+                  >Dr. Abidah</span
+                >
+                <span class="font-body-sm text-body-sm text-secondary"
+                  >Dermatologi</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- BottomNavBar (Mobile) -->
+    <nav
+      class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center justify-center gap-1 bg-[#1A2B3C]/95 backdrop-blur-lg rounded-full px-4 py-2 w-max border border-white/10 shadow-[0px_10px_30px_rgba(0,0,0,0.08)]"
+    >
+      <!-- Active Item: Beranda -->
+      <a
+        class="flex items-center gap-2 bg-white/20 text-white rounded-full px-5 py-2 scale-95 active:scale-90 transition-transform duration-200"
+        href="index.html"
+        style="transition: cubic-bezier(0.4, 0, 0.2, 1) duration-200"
+      >
+        <span
+          class="material-symbols-outlined"
+          data-icon="home"
+          data-weight="fill"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >home</span
+        >
+        <span
+          class="font-['Inter'] font-semibold text-xs tracking-wide uppercase"
+          >Beranda</span
+        >
+      </a>
+      <!-- Inactive Item: Rekam Medis -->
+      <a
+        class="flex items-center gap-2 text-slate-400 px-5 py-2 hover:text-white transition-all scale-95 active:scale-90 transition-transform duration-200"
+        href="records.html"
+        style="transition: cubic-bezier(0.4, 0, 0.2, 1) duration-200"
+      >
+        <span class="material-symbols-outlined" data-icon="folder_shared"
+          >folder_shared</span
+        >
+        <span
+          class="hidden font-['Inter'] font-semibold text-xs tracking-wide uppercase"
+          >Rekam Medis</span
+        >
+      </a>
+      <!-- Inactive Item: Pesan Jadwal -->
+      <a
+        class="flex items-center gap-2 text-slate-400 px-5 py-2 hover:text-white transition-all scale-95 active:scale-90 transition-transform duration-200"
+        href="booking.html"
+        style="transition: cubic-bezier(0.4, 0, 0.2, 1) duration-200"
+      >
+        <span class="material-symbols-outlined" data-icon="event">event</span>
+        <span
+          class="hidden font-['Inter'] font-semibold text-xs tracking-wide uppercase"
+          >Pesan Jadwal</span
+        >
+      </a>
+    </nav>
+  </body>
+</html>
